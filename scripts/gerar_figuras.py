@@ -21,7 +21,7 @@ plt.rcParams.update({
 })
 
 # =====================================================================
-# FIGURA 2 — Exp. 1: Benchmark Deterministico OpenVINO iGPU vs CPU
+# FIGURA 2 â€” Exp. 1: Benchmark Deterministico OpenVINO iGPU vs CPU
 # =====================================================================
 exp1 = json.loads((DATA / "exp1_benchmark.json").read_text(encoding="utf-8-sig"))
 gpu = exp1["benchmarks"]["GPU"]
@@ -29,7 +29,7 @@ cpu = exp1["benchmarks"]["CPU"]
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
 
-metrics = ["Média", "Mediana (p50)", "p95"]
+metrics = ["MÃ©dia", "Mediana (p50)", "p95"]
 gpu_vals = [gpu["mean_ms"], gpu["p50_ms"], gpu["p95_ms"]]
 cpu_vals = [cpu["mean_ms"], cpu["p50_ms"], cpu["p95_ms"]]
 x = np.arange(len(metrics))
@@ -43,21 +43,21 @@ for bars in (b1, b2):
         ax1.text(bar.get_x() + bar.get_width()/2, h + 1.0, f"{h:.1f}", ha="center", va="bottom", fontsize=9)
 ax1.set_xticks(x)
 ax1.set_xticklabels(metrics)
-ax1.set_ylabel("Latência de Inferência (ms)")
-ax1.set_title("(a) Latência: iGPU Gen8 vs. CPU (n = 250 / modo)")
+ax1.set_ylabel("LatÃªncia de InferÃªncia (ms)")
+ax1.set_title("(a) LatÃªncia: iGPU Gen8 vs. CPU (n = 250 / modo)")
 ax1.set_ylim(0, max(cpu_vals) * 1.2)
 ax1.legend(frameon=False, fontsize=8.5, loc="upper left")
 ax1.grid(axis="y", linestyle="--", alpha=0.35)
 
 reps = np.arange(1, 6)
 ax2.plot(reps, gpu["rep_means_ms"], marker="o", linewidth=2.2, color="#1f77b4",
-         label=f"iGPU 2º (69→84 °C | {gpu['fps_theoretical']:.1f} FPS)")
+         label=f"iGPU 2Âº (69â†’84 Â°C | {gpu['fps_theoretical']:.1f} FPS)")
 ax2.plot(reps, cpu["rep_means_ms"], marker="s", linewidth=2.2, linestyle="--", color="#d62728",
-         label=f"CPU 1º (73→97 °C | {cpu['fps_theoretical']:.1f} FPS)")
+         label=f"CPU 1Âº (73â†’97 Â°C | {cpu['fps_theoretical']:.1f} FPS)")
 ax2.set_xticks(reps)
-ax2.set_xlabel("Repetição (50 tensores cada)")
-ax2.set_ylabel("Latência Média por Repetição (ms)")
-ax2.set_title("(b) Ordem Controlada (CPU → Cooldown → iGPU)")
+ax2.set_xlabel("RepetiÃ§Ã£o (50 tensores cada)")
+ax2.set_ylabel("LatÃªncia MÃ©dia por RepetiÃ§Ã£o (ms)")
+ax2.set_title("(b) Ordem Controlada (CPU â†’ Cooldown â†’ iGPU)")
 ax2.set_ylim(15, 58)
 ax2.legend(frameon=False, fontsize=8.5, loc="upper left")
 ax2.grid(axis="y", linestyle="--", alpha=0.35)
@@ -67,7 +67,7 @@ fig.savefig(FIGS / "fig2_benchmark_igpu_vs_cpu.png", dpi=300, bbox_inches="tight
 plt.close(fig)
 
 # =====================================================================
-# FIGURA 3 — Exp. 2: Longitudinal 98,32h + Cascata + Correlacao
+# FIGURA 3 â€” Exp. 2: Longitudinal 98,32h + Cascata + Correlacao
 # =====================================================================
 rows = list(csv.DictReader((DATA / "telemetria_sistema.csv").open(encoding="utf-8")))
 # Agregar por hora desde o inicio
@@ -110,12 +110,12 @@ cpu_h = [np.mean(hours[h]["cpu"]) for h in hs]
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.0, 4.3))
 
-ax1.plot(hs, cam_h, color="#4c78a8", linewidth=1.8, label="FPS Câmeras Agregado (~12,2 FPS)")
+ax1.plot(hs, cam_h, color="#4c78a8", linewidth=1.8, label="FPS CÃ¢meras Agregado (~12,2 FPS)")
 ax1.fill_between(hs, det_h, color="#f58518", alpha=0.35)
 ax1.plot(hs, det_h, color="#e45756", linewidth=1.8, label="FPS Submetido ao Detector (~1,95 FPS)")
-ax1.set_xlabel("Tempo de Operação Contínua (horas)")
+ax1.set_xlabel("Tempo de OperaÃ§Ã£o ContÃ­nua (horas)")
 ax1.set_ylabel("Quadros por Segundo (FPS)")
-ax1.set_title("(a) Filtragem em Cascata ao Longo de 98,3 h (Média Horária)")
+ax1.set_title("(a) Filtragem em Cascata ao Longo de 98,3 h (MÃ©dia HorÃ¡ria)")
 ax1.set_ylim(0, 15.5)
 ax1.legend(frameon=False, fontsize=8.5, loc="upper right")
 ax1.grid(axis="y", linestyle="--", alpha=0.35)
@@ -128,10 +128,10 @@ ax2.scatter(x_arr[mask], y_arr[mask], s=6, alpha=0.18, color="#1f77b4", edgecolo
 coef = np.polyfit(x_arr, y_arr, 1)
 xs_line = np.linspace(0, 16, 100)
 ax2.plot(xs_line, np.polyval(coef, xs_line), color="#d62728", linewidth=2.0,
-         label="Tendência (r = 0,707; ρ = 0,629; n = 5.899)")
-ax2.set_xlabel("Taxa de Inferência Efetiva (detection_fps)")
+         label="TendÃªncia (r = 0,707; Ï = 0,629; n = 5.899)")
+ax2.set_xlabel("Taxa de InferÃªncia Efetiva (detection_fps)")
 ax2.set_ylabel("Uso Total da iGPU HD 5500 (%)")
-ax2.set_title("(b) Impacto da Taxa de Inferência sobre o Uso da iGPU")
+ax2.set_title("(b) Impacto da Taxa de InferÃªncia sobre o Uso da iGPU")
 ax2.set_xlim(-0.3, 16.5)
 ax2.set_ylim(-2, 65)
 ax2.legend(frameon=False, fontsize=8.5, loc="upper left")
@@ -142,13 +142,13 @@ fig.savefig(FIGS / "fig3_longitudinal_98h_cascata.png", dpi=300, bbox_inches="ti
 plt.close(fig)
 
 # =====================================================================
-# FIGURA 4 — Exp. 3 & Exp. 4: Eventos Reais (739) e Latencia Interna (292)
+# FIGURA 4 â€” Exp. 3 & Exp. 4: Eventos Reais (739) e Latencia Interna (292)
 # =====================================================================
 events = [json.loads(line) for line in (DATA / "eventos_frigate.jsonl").open(encoding="utf-8") if line.strip()]
 exp4 = json.loads((DATA / "exp4_latencia.json").read_text(encoding="utf-8"))
 
 cams_order = ["cam109", "camera_garagem", "camera_quintal"]
-cam_labels = ["cam109\n(Fluxo Direto)", "camera_garagem\n(Crop Superior)", "camera_quintal\n(Crop Inferior)"]
+cam_labels = ["F1 â€” Acesso Externo\n(CAM-1 Direto)", "F2 â€” Garagem\n(CAM-2 Recorte Sup.)", "F3 â€” Quintal\n(CAM-2 Recorte Inf.)"]
 day_counts = [0, 0, 0]
 night_counts = [0, 0, 0]
 for e in events:
@@ -164,16 +164,16 @@ for e in events:
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
 x = np.arange(len(cams_order))
 w = 0.36
-b1 = ax1.bar(x - w/2, day_counts, w, label="Diurno (06h–18h | n = 610)", color="#f58518")
-b2 = ax1.bar(x + w/2, night_counts, w, label="Noturno/IR (18h–06h | n = 129)", color="#2b5c8f")
+b1 = ax1.bar(x - w/2, day_counts, w, label="Diurno (06hâ€“18h | n = 610)", color="#f58518")
+b2 = ax1.bar(x + w/2, night_counts, w, label="Noturno/IR (18hâ€“06h | n = 129)", color="#2b5c8f")
 for bars in (b1, b2):
     for bar in bars:
         h = bar.get_height()
         ax1.text(bar.get_x() + bar.get_width()/2, h + 4, f"{int(h)}", ha="center", va="bottom", fontsize=9)
 ax1.set_xticks(x)
 ax1.set_xticklabels(cam_labels, fontsize=9)
-ax1.set_ylabel("Número de Eventos Detectados")
-ax1.set_title("(a) Distribuição de 739 Eventos Reais por Fluxo e Período")
+ax1.set_ylabel("NÃºmero de Eventos Detectados")
+ax1.set_title("(a) DistribuiÃ§Ã£o de 739 Eventos Reais por Fluxo e PerÃ­odo")
 ax1.set_ylim(0, max(day_counts) * 1.2)
 ax1.legend(frameon=False, fontsize=8.5)
 ax1.grid(axis="y", linestyle="--", alpha=0.35)
@@ -190,7 +190,7 @@ x2 = np.arange(len(cats))
 w2 = 0.25
 for offset, vals, lbl, col in [
     (-w2, p50s, "Mediana (p50)", "#2ca02c"),
-    (0, means, "Média", "#1f77b4"),
+    (0, means, "MÃ©dia", "#1f77b4"),
     (w2, p95s, "Percentil 95 (p95)", "#ff7f0e"),
 ]:
     bars = ax2.bar(x2 + offset, vals, w2, label=lbl, color=col)
@@ -199,8 +199,8 @@ for offset, vals, lbl, col in [
         ax2.text(bar.get_x() + bar.get_width()/2, h + 0.08, f"{h:.2f}", ha="center", va="bottom", fontsize=8)
 ax2.set_xticks(x2)
 ax2.set_xticklabels(cats, fontsize=9)
-ax2.set_ylabel("Latência Interna Frigate → HA (s)")
-ax2.set_title("(b) Latência Interna de Disparo de Automações (Exp. 4)")
+ax2.set_ylabel("LatÃªncia Interna Frigate â†’ HA (s)")
+ax2.set_title("(b) LatÃªncia Interna de Disparo de AutomaÃ§Ãµes (Exp. 4)")
 ax2.set_ylim(0, 5.2)
 ax2.legend(frameon=False, fontsize=8.5, loc="upper left")
 ax2.grid(axis="y", linestyle="--", alpha=0.35)
