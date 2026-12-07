@@ -1,0 +1,64 @@
+{
+  "openvino_version": "2025.4.1-20426-82bbf0292c5-releases/2025/4",
+  "model": "/config/model_cache/yolov9t-320-fp16.xml",
+  "available_devices": [
+    "CPU",
+    "GPU"
+  ],
+  "execution_order": [
+    "CPU",
+    "GPU"
+  ],
+  "frame_source": "synthetic_fp32_seed42 (50 tensors)",
+  "n_frames_per_rep": 50,
+  "warmup": 15,
+  "reps": 5,
+  "cooldown_between_runs": {
+    "waited_s": 15.0,
+    "temp_after_cooldown_c": 55.0
+  },
+  "benchmarks": {
+    "CPU": {
+      "full_device_name": "Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz",
+      "total_inferences": 250,
+      "mean_ms": 32.83,
+      "sd_ms": 31.21,
+      "p50_ms": 26.95,
+      "p95_ms": 43.81,
+      "min_ms": 24.42,
+      "max_ms": 377.59,
+      "fps_theoretical": 30.46,
+      "rep_means_ms": [
+        29.4,
+        28.84,
+        27.63,
+        48.53,
+        29.75
+      ],
+      "temp_before_warmup_c": 73.0,
+      "temp_before_c": 92.0,
+      "temp_after_c": 97.0
+    },
+    "GPU": {
+      "full_device_name": "Intel(R) HD Graphics 5500 (iGPU)",
+      "total_inferences": 250,
+      "mean_ms": 21.53,
+      "sd_ms": 0.81,
+      "p50_ms": 21.28,
+      "p95_ms": 23.43,
+      "min_ms": 20.7,
+      "max_ms": 25.18,
+      "fps_theoretical": 46.44,
+      "rep_means_ms": [
+        21.66,
+        21.55,
+        21.37,
+        21.57,
+        21.52
+      ],
+      "temp_before_warmup_c": 69.0,
+      "temp_before_c": 78.0,
+      "temp_after_c": 84.0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "automations": {
+    "automation.google_tv_alerta_de_pessoa_nas_cameras": {
+      "n": 153,
+      "mean_s": 1.3,
+      "p50_s": 0.84,
+      "p95_s": 2.77,
+      "min_s": 0.13,
+      "max_s": 12.92
+    },
+    "automation.seguranca_alerta_com_foto_no_celular_alarmo_frigate": {
+      "n": 139,
+      "mean_s": 1.4,
+      "p50_s": 0.85,
+      "p95_s": 4.38,
+      "min_s": 0.38,
+      "max_s": 13.33
+    }
+  },
+  "overall": {
+    "n": 292,
+    "mean_s": 1.34,
+    "sd_s": 1.83,
+    "p50_s": 0.85,
+    "p95_s": 4.13,
+    "min_s": 0.13,
+    "max_s": 13.33
+  }
+}

@@ -1,0 +1,98 @@
+# Configuracao anonimizada do Frigate NVR 0.18.3 (sem senhas ou IPs reais)
+# Pacote de reprodutibilidade — Artigo PPGTIC/UFSC (IA na Borda Frugal em Hardware Legado)
+
+mqtt:
+  enabled: true
+  host: core-mosquitto
+  port: 1883
+  user: "<MQTT_USER>"
+  password: "<MQTT_PASSWORD>"
+
+ffmpeg:
+  hwaccel_args: preset-vaapi
+
+detectors:
+  ov:
+    type: openvino
+    device: GPU
+
+model:
+  model_type: yolo-generic
+  width: 320
+  height: 320
+  input_tensor: nchw
+  input_pixel_format: rgb
+  input_dtype: float
+  path: /config/model_cache/yolov9t-320-fp16.xml
+  labelmap_path: /labelmap/coco-80.txt
+
+motion:
+  threshold: 35
+  contour_area: 25
+
+objects:
+  track:
+    - person
+  filters:
+    person:
+      min_score: 0.45
+      threshold: 0.60
+
+go2rtc:
+  apple_compatibility: true
+  ffmpeg:
+    h264_crop_top: -vaapi_device /dev/dri/renderD128 -vf fps=4,crop=640:360:0:0,format=nv12,hwupload -c:v h264_vaapi -qp 24 -g 20
+    h264_crop_bot: -vaapi_device /dev/dri/renderD128 -vf fps=4,crop=640:360:0:360,format=nv12,hwupload -c:v h264_vaapi -qp 24 -g 20
+  streams:
+    cam109:
+      - rtsp://<CAM_USER>:<CAM_PASS>@<CAM1_IP>:554/onvif1#backchannel=0
+    camera_dupla:
+      - rtsp://<CAM_USER>:<CAM_PASS>@<CAM2_IP>:554/onvif2#backchannel=0
+    camera_garagem:
+      - ffmpeg:camera_dupla#video=h264_crop_top
+    camera_quintal:
+      - ffmpeg:camera_dupla#video=h264_crop_bot
+
+cameras:
+  cam109:
+    enabled: true
+    onvif:
+      host: <LOCAL_HOST_IP>
+      port: 5001
+      user: "<ONVIF_USER>"
+      password: "<ONVIF_PASS>"
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/cam109
+          input_args: preset-rtsp-restream
+          roles: [detect, record]
+    detect: { enabled: true, width: 640, height: 360, fps: 4 }
+    objects: { track: [person] }
+    snapshots: { enabled: true, retain: { default: 7, objects: { person: 7 } } }
+    record: { enabled: true, motion: { days: 5 }, alerts: { pre_capture: 10, post_capture: 10, retain: { days: 5, mode: active_objects } } }
+    zones:
+      portao: { objects: person, inertia: 2, loitering_time: 0, enabled: true }
+  camera_garagem:
+    enabled: true
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/camera_garagem
+          input_args: preset-rtsp-restream
+          roles: [detect, record]
+    detect: { enabled: true, width: 640, height: 360, fps: 4 }
+    objects: { track: [person] }
+    zones:
+      entrada_portao: { objects: person, inertia: 2, loitering_time: 0, enabled: true }
+  camera_quintal:
+    enabled: true
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/camera_quintal
+          input_args: preset-rtsp-restream
+          roles: [detect, record]
+    detect: { enabled: true, width: 640, height: 360, fps: 4 }
+    objects: { track: [person] }
+    zones:
+      quintal: { objects: person, inertia: 2, loitering_time: 0, enabled: true }
+
+version: 0.18-0
